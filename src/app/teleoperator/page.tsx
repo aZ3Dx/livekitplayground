@@ -6,6 +6,7 @@ import { ConnectionStatus } from "@/components/shared/connection-status";
 import { fetchToken } from "@/lib/livekit";
 import { TELEOPERATOR_IDENTITY } from "@/consts";
 import { VideoDisplay } from "@/components/shared/video-display";
+import { TeleoperatorView } from "@/components/teleoperator/teleoperator-view";
 
 export default function TeleoperatorPage() {
   const [token, setToken] = useState<string>();
@@ -24,6 +25,7 @@ export default function TeleoperatorPage() {
         <h1 className="text-2xl font-bold">Teleoperator</h1>
         <ConnectionStatus />
         <VideoDisplay />
+        <TeleoperatorView />
       </main>
     </LiveKitRoom>
   );

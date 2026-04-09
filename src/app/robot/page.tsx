@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import { LiveKitRoom } from "@livekit/components-react";
 import { ConnectionStatus } from "@/components/shared/connection-status";
+import { RobotView } from "@/components/robot/robot-view";
 import { fetchToken } from "@/lib/livekit";
 import { ROBOT_IDENTITY } from "@/consts";
 
@@ -23,6 +24,7 @@ export default function RobotPage() {
       <main className="flex flex-1 flex-col items-center justify-center gap-4">
         <h1 className="text-2xl font-bold">Robot</h1>
         <ConnectionStatus />
+        <RobotView />
       </main>
     </LiveKitRoom>
   );
