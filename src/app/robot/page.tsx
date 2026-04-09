@@ -18,6 +18,7 @@ export default function RobotPage() {
       serverUrl={process.env.NEXT_PUBLIC_LIVEKIT_URL}
       token={token}
       connect={!!token}
+      video={true}
     >
       <main className="flex flex-1 flex-col items-center justify-center gap-4">
         <h1 className="text-2xl font-bold">Robot</h1>

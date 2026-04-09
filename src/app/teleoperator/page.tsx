@@ -5,6 +5,7 @@ import { LiveKitRoom } from "@livekit/components-react";
 import { ConnectionStatus } from "@/components/shared/connection-status";
 import { fetchToken } from "@/lib/livekit";
 import { TELEOPERATOR_IDENTITY } from "@/consts";
+import { VideoDisplay } from "@/components/shared/video-display";
 
 export default function TeleoperatorPage() {
   const [token, setToken] = useState<string>();
@@ -22,6 +23,7 @@ export default function TeleoperatorPage() {
       <main className="flex flex-1 flex-col items-center justify-center gap-4">
         <h1 className="text-2xl font-bold">Teleoperator</h1>
         <ConnectionStatus />
+        <VideoDisplay />
       </main>
     </LiveKitRoom>
   );
