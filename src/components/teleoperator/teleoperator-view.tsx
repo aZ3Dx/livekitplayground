@@ -1,20 +1,17 @@
 "use client";
 
-import { useDataChannel } from "@livekit/components-react";
-import { TOPIC_JOYSTICK } from "@/consts";
-import { encodeMessage } from "@/lib/utils";
-import { Button } from "@/components/ui/button";
+import { useClawCommands } from "@/hooks/use-claw-commands";
+import { VirtualJoystick } from "./virtual-joystick";
 
 export function TeleoperatorView() {
-  const { send } = useDataChannel(TOPIC_JOYSTICK);
-
-  function handleSendTest() {
-    send(encodeMessage({ x: 0.5, y: -0.3 }), { reliable: true });
-  }
+  const { sendJoystick } = useClawCommands();
 
   return (
-    <div className="flex flex-col items-center gap-2">
-      <Button onClick={handleSendTest}>Send Test Command</Button>
+    <div className="flex flex-col items-center gap-4">
+      <VirtualJoystick
+        onMove={(x, y) => sendJoystick(x, y)}
+        onEnd={() => sendJoystick(0, 0)}
+      />
     </div>
   );
 }
