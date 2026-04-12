@@ -7,6 +7,7 @@ import { decodeMessage } from "@/lib/utils";
 import { useClawCommands } from "@/hooks/use-claw-commands";
 import { ClawCanvas } from "@/components/robot/claw-canvas";
 import { PositionDisplay } from "@/components/robot/position-display";
+import { ClawControls } from "./claw-controls";
 import dynamic from "next/dynamic";
 const VirtualJoystick = dynamic(
   () => import("./virtual-joystick").then((m) => ({ default: m.VirtualJoystick })),
@@ -25,7 +26,7 @@ const INITIAL_STATE: RobotState = {
 };
 
 export function TeleoperatorView() {
-  const { sendJoystick } = useClawCommands();
+  const { sendJoystick, sendClawAction } = useClawCommands();
   const [robotState, setRobotState] = useState<RobotState>(INITIAL_STATE);
 
   const onMessage = useCallback((msg: { payload: Uint8Array }) => {
@@ -42,6 +43,7 @@ export function TeleoperatorView() {
         onMove={(x, y) => sendJoystick(x, y)}
         onEnd={() => sendJoystick(0, 0)}
       />
+      <ClawControls onAction={sendClawAction} robotState={robotState} />
     </div>
   );
 }
