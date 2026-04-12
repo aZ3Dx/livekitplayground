@@ -7,7 +7,11 @@ import { decodeMessage } from "@/lib/utils";
 import { useClawCommands } from "@/hooks/use-claw-commands";
 import { ClawCanvas } from "@/components/robot/claw-canvas";
 import { PositionDisplay } from "@/components/robot/position-display";
-import { VirtualJoystick } from "./virtual-joystick";
+import dynamic from "next/dynamic";
+const VirtualJoystick = dynamic(
+  () => import("./virtual-joystick").then((m) => ({ default: m.VirtualJoystick })),
+  { ssr: false }
+);
 import type { RobotState } from "@/types";
 
 const INITIAL_STATE: RobotState = {
